@@ -1,0 +1,13 @@
+cosmos:
+  uri: https://<cosmos-account>.documents.azure.com:443/
+  key: <COSMOS-PRIMARY-KEY>
+  database: ingestionDb
+  source-container: ccmdisposition
+  lease-container: ccmdisposition-leases
+  kafka-topic: disposition-events
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
